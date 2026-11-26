@@ -1,0 +1,2 @@
+Coloque aqui as fotos dos troféus. Depois informe o caminho em js/trofeus-dados.js.
+Exemplo: assets/images/trofeus/trofeu-regional.jpg

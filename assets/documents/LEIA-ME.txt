@@ -1,0 +1,1 @@
+Coloque aqui os PDFs dos projetos e temporadas. Os caminhos são configurados em js/main.js.

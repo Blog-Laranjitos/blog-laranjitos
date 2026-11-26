@@ -1,0 +1,697 @@
+/* Complementos da galeria; a identidade visual continua em style.css. */
+
+/* ==================================================
+   AVISOS E INFORMAÇÕES DA GALERIA
+================================================== */
+
+.trophy-notice {
+    margin-bottom: 24px;
+    padding: 16px 20px;
+    border-left: 4px solid var(--laranja);
+    border-radius: 0 12px 12px 0;
+    color: #644017;
+    background: var(--laranja-claro);
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+.trophy-status {
+    margin: -8px 0 20px;
+    color: #526052;
+    font-size: .88rem;
+}
+
+.trophy-all {
+    margin-top: 28px;
+}
+
+
+/* ==================================================
+   CARDS DOS TROFÉUS
+================================================== */
+
+.trophy-open {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.trophy-card:focus-within {
+    outline: 3px solid var(--verde);
+    outline-offset: 4px;
+}
+
+.trophy-open:focus-visible {
+    outline: none;
+}
+
+.trophy-image small {
+    z-index: 1;
+}
+
+.trophy-cta {
+    display: block;
+    margin-top: 20px;
+    color: var(--verde-escuro);
+    font-size: .85rem;
+    font-weight: 800;
+}
+
+.trophy-content .trophy-category {
+    color: #995000;
+    font-size: .65rem;
+}
+
+.trophy-content p {
+    color: #526052;
+}
+
+
+/* ==================================================
+   FOTOS E ESPAÇOS RESERVADOS
+================================================== */
+
+.trophy-image img,
+.trophy-detail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: absolute;
+    inset: 0;
+    padding: 12px;
+}
+
+.trophy-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    color: #526052;
+    font-size: .8rem;
+}
+
+.trophy-placeholder span:first-child {
+    font-size: 3.8rem;
+}
+
+.trophy-placeholder[hidden],
+.trophy-notice[hidden] {
+    display: none;
+}
+
+
+/* ==================================================
+   CABEÇALHO DOS DETALHES
+================================================== */
+
+.trophy-dialog-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    position: sticky;
+    top: 0;
+    z-index: 2;
+
+    padding: 20px 24px;
+
+    background: var(--branco);
+    border-bottom: 1px solid var(--borda);
+}
+
+.trophy-close {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 8px 14px;
+
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* ==================================================
+   PRATELEIRA DE TROFÉUS
+================================================== */
+
+.trophy-grid.trophy-shelf {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    column-gap: 0;
+    row-gap: 48px;
+
+    padding: 32px 0;
+
+    background: #faf6ee;
+    border: 1px solid #e8decd;
+    border-radius: 20px;
+}
+
+/* Retira a aparência de card da galeria. */
+.trophy-shelf .trophy-card {
+    position: relative;
+    min-width: 0;
+    overflow: visible;
+
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+
+    transition: none;
+}
+
+.trophy-shelf .trophy-card:hover {
+    transform: none;
+}
+
+.trophy-shelf .trophy-open {
+    height: 100%;
+    border-radius: 12px;
+}
+
+/* Espaço onde o troféu fica apoiado. */
+.trophy-shelf .trophy-image {
+    position: relative;
+    height: 210px;
+
+    background: transparent;
+    overflow: visible;
+}
+
+/* Cada trecho se junta ao seguinte formando a prateleira. */
+.trophy-shelf .trophy-image::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 18px;
+
+    background: linear-gradient(to bottom,
+            #c8965b 0%,
+            #c8965b 28%,
+            #a7733e 29%,
+            #8b592f 100%);
+
+    border-top: 2px solid #dfb881;
+    border-bottom: 2px solid #714524;
+
+    box-shadow: 0 10px 14px rgba(75, 48, 25, 0.18);
+
+    pointer-events: none;
+}
+
+/* Fotos futuras: preserva o formato e alinha à base. */
+.trophy-shelf .trophy-image img {
+    inset: auto 0 18px;
+
+    width: 100%;
+    height: calc(100% - 18px);
+
+    padding: 12px 24px 0;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    transition: transform 240ms ease;
+}
+
+/* Troféu provisório enquanto as fotos não chegam. */
+.trophy-shelf .trophy-placeholder {
+    height: calc(100% - 18px);
+    justify-content: flex-end;
+
+    gap: 6px;
+    padding-bottom: 12px;
+}
+
+.trophy-shelf .trophy-placeholder span:first-child {
+    display: block;
+
+    font-size: 5.5rem;
+    line-height: 1.1;
+
+    filter: drop-shadow(0 8px 5px rgba(75, 48, 25, 0.16));
+
+    transition: transform 240ms ease;
+}
+
+/* Pequeno destaque ao passar o mouse ou navegar pelo teclado. */
+.trophy-shelf .trophy-open:hover .trophy-image img,
+.trophy-shelf .trophy-open:focus-visible .trophy-image img,
+.trophy-shelf .trophy-open:hover .trophy-placeholder span:first-child,
+.trophy-shelf .trophy-open:focus-visible .trophy-placeholder span:first-child {
+    transform: translateY(-5px);
+}
+
+.trophy-shelf .trophy-image small {
+    top: 4px;
+    right: 12px;
+}
+
+/* Identificação abaixo da prateleira. */
+.trophy-shelf .trophy-content {
+    margin: 18px 12px 0;
+    padding: 14px 12px;
+    text-align: center;
+    background: #fffdf8;
+    border: 1px solid #e5d8c3;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(75, 48, 25, 0.04);
+}
+
+.trophy-shelf .trophy-content h3 {
+    font-size: .95rem;
+    overflow-wrap: anywhere;
+}
+
+.trophy-shelf .trophy-content p {
+    font-size: .75rem;
+}
+
+.trophy-shelf .trophy-cta {
+    margin-top: 12px;
+    font-size: .8rem;
+}
+
+/* ==================================================
+   CONTEÚDO DOS DETALHES
+================================================== */
+
+.trophy-detail-content {
+    padding: 24px;
+    overflow-wrap: anywhere;
+}
+
+.trophy-detail-image {
+    position: relative;
+    height: 230px;
+    margin-bottom: 24px;
+
+    background: linear-gradient(135deg, #e7f1e4, #fdf0dc);
+    border-radius: 16px;
+
+    overflow: hidden;
+}
+
+.trophy-detail-content h2 {
+    margin-bottom: 20px;
+    color: var(--grafite);
+    font-size: 1.8rem;
+    line-height: 1.2;
+}
+
+.trophy-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+    margin-bottom: 28px;
+}
+
+.trophy-details div {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--borda);
+}
+
+.trophy-details dt {
+    margin-bottom: 6px;
+    color: #526052;
+    font-size: .8rem;
+}
+
+.trophy-details dd {
+    font-weight: 800;
+    line-height: 1.5;
+    white-space: pre-line;
+}
+
+.trophy-description {
+    margin-top: 10px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+
+/* DIVISÓRIAS DA PRATELEIRA */
+.trophy-shelf .trophy-card::before {
+    content: "";
+    position: absolute;
+    top: 16px;
+    right: 0;
+    bottom: 16px;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, #d8c6aa 20%, #d8c6aa 80%, transparent);
+    pointer-events: none;
+}
+
+.trophy-shelf .trophy-card:nth-child(4n)::before,
+.trophy-shelf .trophy-card:last-child::before {
+    display: none;
+}
+
+/* BALÃO HORIZONTAL */
+.trophy-balloon {
+    position: absolute;
+    z-index: 1100;
+    display: block;
+    width: min(680px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    margin: 0;
+    padding: 0;
+    color: var(--texto);
+    overflow: visible;
+}
+
+.trophy-balloon[hidden] {
+    display: none;
+}
+
+.trophy-balloon-surface {
+    position: relative;
+    width: 100%;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    box-shadow: 0 16px 45px rgba(24, 48, 25, .2);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.trophy-balloon-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+}
+
+.trophy-balloon::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    width: 14px;
+    height: 14px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    pointer-events: none;
+}
+
+.trophy-balloon[data-side="right"]::before {
+    left: -7px;
+    top: var(--arrow-y, 48px);
+    border-top: 0;
+    border-right: 0;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.trophy-balloon[data-side="left"]::before {
+    right: -7px;
+    top: var(--arrow-y, 48px);
+    border-bottom: 0;
+    border-left: 0;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.trophy-balloon[data-side="below"]::before {
+    top: -7px;
+    left: var(--arrow-x, 50%);
+    border-right: 0;
+    border-bottom: 0;
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.trophy-balloon .trophy-dialog-top {
+    padding: 14px 16px;
+}
+
+.trophy-balloon .section-eyebrow {
+    margin: 0;
+    font-size: .6rem;
+}
+
+.trophy-balloon .trophy-detail-content {
+    min-width: 0;
+    padding: 18px;
+}
+
+.trophy-balloon .trophy-detail-content h2 {
+    margin-bottom: 16px;
+    font-size: 1.3rem;
+    line-height: 1.3;
+}
+
+.trophy-balloon .trophy-detail-content h3 {
+    font-size: 1rem;
+}
+
+.trophy-balloon .trophy-notice {
+    margin-bottom: 16px;
+    padding: 10px 12px;
+    font-size: .78rem;
+}
+
+.trophy-balloon .trophy-details {
+    gap: 0 16px;
+    margin-bottom: 20px;
+}
+
+.trophy-balloon .trophy-details div {
+    min-width: 0;
+    padding: 10px 0;
+}
+
+.trophy-balloon .trophy-details dd {
+    margin: 0;
+    font-size: .88rem;
+}
+
+.trophy-balloon .trophy-description {
+    font-size: .88rem;
+}
+
+.trophy-close:hover {
+    background: var(--verde);
+    color: var(--branco);
+}
+
+.trophy-open.is-selected .trophy-cta {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* FOTO DA EQUIPE VENCEDORA */
+.trophy-team {
+    min-width: 0;
+    margin: 0;
+    padding: 18px 18px 18px 0;
+    overflow-wrap: anywhere;
+}
+
+.trophy-team-title {
+    margin: 0 0 12px;
+    color: var(--verde-escuro);
+    font-size: .9rem;
+    font-weight: 800;
+}
+
+.trophy-team-photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: var(--verde-claro);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.trophy-team-photo img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+    object-fit: contain;
+}
+
+.trophy-team-photo .trophy-placeholder {
+    position: absolute;
+    inset: 0;
+    padding: 16px;
+    text-align: center;
+    font-size: .8rem;
+}
+
+.trophy-team-photo .trophy-placeholder span:first-child {
+    font-size: 3rem;
+}
+
+.trophy-team-name {
+    margin-top: 12px;
+    color: var(--texto);
+    font-size: .85rem;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+/* ANIMAÇÃO */
+.trophy-balloon:not([hidden]) .trophy-balloon-surface,
+.trophy-balloon:not([hidden])::before {
+    animation: mostrar-balao-trofeu 350ms ease-out;
+}
+
+@keyframes mostrar-balao-trofeu {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.trophy-balloon .trophy-balloon-layout {
+    display: block;
+}
+
+.trophy-media-row {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 18px;
+}
+
+.trophy-video,
+.trophy-media-row .trophy-detail-image {
+    display: block;
+    width: 100%;
+    height: clamp(160px, 25vh, 230px);
+    border-radius: 14px;
+    margin: 0;
+}
+
+.trophy-video {
+    background: #182018;
+    object-fit: contain;
+}
+
+.trophy-media-row .trophy-team {
+    padding: 0;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 900px) {
+    .trophy-grid.trophy-shelf {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .trophy-shelf .trophy-card:nth-child(2n)::before {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .trophy-balloon-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .trophy-team {
+        order: -1;
+        padding: 16px 16px 0;
+    }
+
+    .trophy-team-photo {
+        aspect-ratio: 16 / 10;
+    }
+}
+
+@media (max-width: 480px) {
+    .trophy-grid.trophy-shelf {
+        padding: 24px 0;
+        row-gap: 28px;
+    }
+
+    .trophy-shelf .trophy-image {
+        height: 175px;
+    }
+
+    .trophy-shelf .trophy-placeholder span:first-child {
+        font-size: 4.5rem;
+    }
+
+    .trophy-shelf .trophy-image img {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .trophy-shelf .trophy-content {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .trophy-balloon-surface {
+        border-radius: 16px;
+    }
+
+    .trophy-balloon .trophy-dialog-top {
+        padding: 12px 14px;
+        gap: 8px;
+    }
+
+    .trophy-balloon .trophy-detail-content {
+        padding: 16px;
+    }
+
+    .trophy-balloon .trophy-detail-content h2 {
+        font-size: 1.2rem;
+    }
+
+    .trophy-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ACESSIBILIDADE */
+@media (prefers-reduced-motion: reduce) {
+
+    .trophy-balloon:not([hidden]) .trophy-balloon-surface,
+    .trophy-balloon:not([hidden])::before {
+        animation: none;
+    }
+
+    .trophy-card {
+        transition: none;
+    }
+
+    .trophy-card:hover {
+        transform: none;
+    }
+
+    .trophy-shelf .trophy-image img,
+    .trophy-shelf .trophy-placeholder span:first-child {
+        transition: none;
+        transform: none !important;
+    }
+}
+@media (max-width: 600px) {
+    .trophy-media-row {
+        grid-template-columns: 1fr;
+    }
+}
