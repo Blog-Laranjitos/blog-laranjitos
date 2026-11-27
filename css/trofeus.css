@@ -690,8 +690,138 @@
         transform: none !important;
     }
 }
+
 @media (max-width: 600px) {
     .trophy-media-row {
         grid-template-columns: 1fr;
     }
+}
+
+.trophy-balloon .trophy-balloon-surface {
+    max-height: none;
+    overflow: visible;
+}
+
+.trophy-balloon .trophy-balloon-layout {
+    display: block;
+}
+
+.trophy-balloon .trophy-detail-content {
+    padding: 14px 16px;
+}
+
+.conquista-resumo {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.conquista-midia {
+    flex: 0 0 38%;
+    display: grid;
+    gap: 8px;
+}
+
+.conquista-midia img,
+.conquista-midia video {
+    display: block;
+    width: 100%;
+    height: 112px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #f4f6f1;
+}
+
+.conquista-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.trophy-balloon .conquista-info h2 {
+    margin: 0 0 6px;
+    font-size: 1.1rem;
+}
+
+.conquista-info p,
+.conquista-historia {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.trophy-balloon .conquista-resumo {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+    gap: 16px;
+}
+
+.trophy-balloon .conquista-info:only-child {
+    grid-column: 1 / -1;
+}
+
+.trophy-balloon .conquista-midia video,
+.trophy-balloon .conquista-midia img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 160px;
+    object-fit: contain;
+}
+
+.trophy-balloon .conquista-resumo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: 12px;
+}
+
+.conquista-equipe {
+    margin: 0;
+    text-align: center;
+}
+
+.conquista-equipe img,
+.conquista-equipe span {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 10px;
+    background: #edf4e9;
+    object-fit: contain;
+}
+
+.conquista-equipe span,
+.conquista-equipe figcaption {
+    font-size: 0.75rem;
+    line-height: 1.3;
+}
+
+.conquista-equipe figcaption {
+    margin-top: 5px;
+    font-weight: 700;
+}
+
+/* Quando o próprio balão fica estreito, a foto passa para baixo. */
+.trophy-balloon .trophy-detail-content {
+    container-type: inline-size;
+}
+
+@container (max-width: 430px) {
+    .trophy-balloon .conquista-resumo {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    }
+
+    .conquista-equipe {
+        grid-column: 1 / -1;
+        width: 100px;
+    }
+}
+
+.trophy-balloon .conquista-resumo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.trophy-balloon .conquista-info:only-child {
+    grid-column: 1 / -1;
 }
