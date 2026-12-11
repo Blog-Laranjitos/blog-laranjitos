@@ -272,7 +272,7 @@
                             <p>Na equipe desde 2022.</p>
                         </div>
                     </article>
-                    
+
                     <article class="person-card">
                         <div class="person-photo">
                             <img src="../assets/images/tecnicos/aircleydson-soares.jpeg"
@@ -285,7 +285,7 @@
                         </div>
                     </article>
 
-                    
+
 
                     </article>
                 </div>
@@ -322,74 +322,51 @@
                 <div class="people-grid former-people-grid">
 
                     <article class="person-card">
-
                         <div class="person-photo">
-                            <span>👤</span>
-                            <small>FOTO</small>
+                            <img src="../assets/images/Tecnicos/ex-tecnico-01.png" alt="Foto de Rafael" loading="lazy"
+                                style="display: block; width: 100%; height: 165px; object-fit: cover;">
                         </div>
-
                         <div class="person-content">
                             <span>EX-TÉCNICO</span>
-
-                            <h3>Nome do profissional</h3>
-
-                            <p>Período de atuação: XXXX–XXXX</p>
+                            <h3>Rafael</h3>
+                            <p>Período de atuação a definir</p>
                         </div>
-
                     </article>
 
-
                     <article class="person-card">
-
                         <div class="person-photo">
-                            <span>👤</span>
-                            <small>FOTO</small>
+                            <img src="../assets/images/Tecnicos/ex-tecnico-02.png" alt="Foto de Alex" loading="lazy"
+                                style="display: block; width: 100%; height: 165px; object-fit: cover;">
                         </div>
-
                         <div class="person-content">
                             <span>EX-TÉCNICO</span>
-
-                            <h3>Nome do profissional</h3>
-
-                            <p>Período de atuação: XXXX–XXXX</p>
+                            <h3>Alex</h3>
+                            <p>Período de atuação a definir</p>
                         </div>
-
                     </article>
 
-
                     <article class="person-card">
-
                         <div class="person-photo">
-                            <span>👤</span>
-                            <small>FOTO</small>
+                            <img src="../assets/images/Tecnicos/ex-tecnico-03.png" alt="Foto de Tamires" loading="lazy"
+                                style="display: block; width: 100%; height: 165px; object-fit: cover;">
                         </div>
-
                         <div class="person-content">
-                            <span>EX-TÉCNICO</span>
-
-                            <h3>Nome do profissional</h3>
-
-                            <p>Período de atuação: XXXX–XXXX</p>
+                            <span>EX-TÉCNICA</span>
+                            <h3>Tamires</h3>
+                            <p>Período de atuação a definir</p>
                         </div>
-
                     </article>
 
-
                     <article class="person-card">
-
                         <div class="person-photo">
-                            <span>👤</span>
-                            <small>FOTO</small>
+                            <img src="../assets/images/Tecnicos/ex-tecnico-04.png" alt="Foto de Bianca" loading="lazy"
+                                style="display: block; width: 100%; height: 165px; object-fit: cover;">
                         </div>
-
                         <div class="person-content">
-                            <span>EX-TÉCNICO</span>
-
-                            <h3>Nome do profissional</h3>
-
-                            <p>Período de atuação: XXXX–XXXX</p>
+                            <span>EX-TÉCNICA</span>
+                            <h3>Bianca</h3>
+                            <p>Período de atuação a definir</p>
                         </div>
-
                     </article>
 
                 </div>
@@ -435,6 +412,13 @@
                     <figure class="gallery-photo">
                         <a href="../assets/images/galeria/foto-02.jpg">
                             <img src="../assets/images/galeria/foto-02.jpeg"
+                                alt="Segundo registro da equipe Laranjitos na galeria" loading="lazy">
+                        </a>
+                    </figure>
+
+                    <figure class="gallery-photo">
+                        <a href="../assets/images/galeria/foto-03.jpeg">
+                            <img src="../assets/images/galeria/foto-03.jpeg"
                                 alt="Segundo registro da equipe Laranjitos na galeria" loading="lazy">
                         </a>
                     </figure>
@@ -563,6 +547,35 @@
 
     </footer>
 
+    <script>
+        const fotoModelo = document.querySelector('a[href$="/foto-02.jpg"]');
+
+        if (fotoModelo) {
+            const galeria = fotoModelo.closest('.photo-gallery');
+
+            for (let numero = 3; numero <= 28; numero++) {
+                const id = String(numero).padStart(2, '0');
+                const caminho = `../assets/images/Galeria/foto-${id}.jpeg`;
+
+                if (galeria.querySelector(`a[href$="/foto-${id}.jpeg"]`)) continue;
+
+                const link = fotoModelo.cloneNode(true);
+                link.href = caminho;
+                link.setAttribute('aria-label', `Abrir foto ${id} da galeria`);
+
+                const imagem = link.querySelector('img');
+                imagem.src = caminho;
+                imagem.alt = `Registro ${id} da galeria Laranjitos`;
+                imagem.loading = 'lazy';
+
+                galeria.append(link);
+            }
+
+            galeria.querySelectorAll('.gallery-placeholder').forEach(espaco => {
+                espaco.remove();
+            });
+        }
+    </script>
 </body>
 
 </html>

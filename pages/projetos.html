@@ -109,6 +109,7 @@
                 </div>
 
 
+                <div class="projetos-em-destaque"></div>
                 <article class="featured-project">
 
                     <div class="featured-project-image">
@@ -171,6 +172,8 @@
 
             </div>
 
+            </div>
+
         </section>
 
 
@@ -201,6 +204,53 @@
                 <div class="projects-grid">
 
 
+                    <!-- KIT AÇUTI -->
+                    <article class="project-card">
+                        <div class="project-card-image">
+                            <img src="../assets/images/projetos/kit-acuti-capa.png" alt="Kit Açutí"
+                                style="display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover;">
+                            <small>TBR 2026</small>
+                        </div>
+
+                        <div class="project-card-content">
+                            <span class="project-category">Tecnologia assistiva</span>
+                            <h3>Kit Açutí</h3>
+                            <p>
+                                O Kit Açutí reúne recursos de tecnologia assistiva
+                                para ajudar estudantes com deficiência visual a realizar
+                                provas escolares com mais autonomia.
+                            </p>
+                            <button type="button" class="project-open" data-project-open="acuti-modal"
+                                aria-haspopup="dialog" aria-controls="acuti-modal">
+                                Abrir projeto →
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- DOMI -->
+                    <article class="project-card">
+                        <div class="project-card-image">
+                            <img src="../assets/images/projetos/domi-capa.jpeg"
+                                alt="Equipe Laranjitos realizando o experimento no laboratório"
+                                style="width: 100%; height: 100%; min-height: 0; object-fit: cover;">
+                            <small>FLL 2024</small>
+                        </div>
+
+                        <div class="project-card-content">
+                            <span class="project-category">Projeto de inovação</span>
+                            <h3>DOMI — Filtro de taboa</h3>
+                            <p>
+                                A Laranjitos testou fibras de taboa para retirar óleo da água.
+                                Com um mecanismo de LEGO, a equipe simulou o movimento do mar
+                                durante o experimento.
+                            </p>
+                            <button type="button" class="project-open" data-project-open="domi-modal"
+                                aria-haspopup="dialog" aria-controls="domi-modal">
+                                Abrir projeto →
+                            </button>
+                        </div>
+                    </article>
+
                     <!-- RTF -->
 
                     <article class="project-card">
@@ -222,9 +272,7 @@
                             <h3>RTF</h3>
 
                             <p>
-                                Espaço reservado para a apresentação
-                                do projeto, sua proposta e contribuição
-                                para a robótica.
+                                A equipe está reunindo informações sobre a proposta do RTF.
                             </p>
 
                             <div class="project-card-footer">
@@ -235,7 +283,6 @@
                         </div>
 
                     </article>
-
 
                     <!-- TABOA -->
 
@@ -255,10 +302,9 @@
                             <h3>Remoção de Óleo da Água com Taboa</h3>
 
                             <p>
-                                Um protótipo que utiliza a inflorescência da taboa
-                                para absorver óleo da água, buscando uma alternativa
-                                sustentável e acessível para combater a poluição
-                                dos ambientes aquáticos.
+                                Um dos primeiros projetos da Laranjitos, apresentado na TBR de 2024.
+                                A equipe desenvolveu um protótipo impresso em 3D
+                                para testar como a inflorescência da taboa absorve óleo da água.
                             </p>
 
                             <button type="button" class="project-open" data-project-open="taboa-modal"
@@ -269,41 +315,6 @@
                             <div class="project-card-footer">
                                 <span>📅 2024</span>
                                 <span>ODS 6 • Água e saneamento</span>
-                            </div>
-
-                        </div>
-
-                    </article>
-
-                    <!-- KIT AÇUTI -->
-
-                    <article class="project-card">
-
-                        <div class="project-card-image">
-
-                            <span>🌿</span>
-
-                            <small>KIT AÇUTI</small>
-
-                        </div>
-
-                        <div class="project-card-content">
-
-                            <span class="project-category">
-                                PROJETO ANTERIOR
-                            </span>
-
-                            <h3>Kit Açuti</h3>
-
-                            <p>
-                                Espaço reservado para a apresentação
-                                do projeto, sua proposta e contribuição
-                                para a robótica.
-                            </p>
-
-                            <div class="project-card-footer">
-                                <span>📅 Ano a definir</span>
-                                <span>→</span>
                             </div>
 
                         </div>
@@ -332,9 +343,7 @@
                             <h3>Kit Agroflorestal</h3>
 
                             <p>
-                                Espaço reservado para a apresentação
-                                do projeto, sua proposta e contribuição
-                                para a robótica.
+                                O Kit Agroflorestal está entre os primeiros projetos da Laranjitos. A equipe está reunindo mais informações sobre a proposta.
                             </p>
 
                             <div class="project-card-footer">
@@ -368,9 +377,7 @@
                             <h3>Outros projetos</h3>
 
                             <p>
-                                Outras iniciativas desenvolvidas
-                                pelas equipes serão adicionadas
-                                ao acervo histórico.
+                                A equipe está reunindo registros de outras iniciativas para o acervo.
                             </p>
 
                             <div class="project-card-footer">
@@ -490,6 +497,172 @@
     </footer>
     <!-- JANELA COMPLETA DO PROJETO TABOA -->
 
+    <dialog id="acuti-modal" class="project-modal" aria-labelledby="acuti-titulo">
+        <div class="project-modal-panel">
+            <header class="project-modal-header">
+                <span class="project-modal-tag">Laranjitos • Nossos projetos</span>
+                <button type="button" class="project-modal-close" data-project-close autofocus>
+                    Fechar projeto ×
+                </button>
+            </header>
+
+            <div class="project-modal-layout">
+                <div style="display: grid; gap: 28px; align-content: start; min-width: 0;">
+                    <figure class="project-modal-media">
+                        <img class="project-modal-photo" src="../assets/images/modalidades/tbr-hitech-equipe.jpg"
+                            alt="Equipe Laranjitos High-tech da TBR 2026, responsável pelo Kit Açutí" loading="lazy">
+                        <figcaption>Equipe responsável pelo Kit Açutí na TBR 2026.</figcaption>
+                    </figure>
+
+                    <figure class="project-modal-media">
+                        <img class="project-modal-photo" src="../assets/images/projetos/kit-acuti-2.png"
+                            alt="Registro do Kit Açutí" loading="lazy">
+                    </figure>
+
+                    <figure class="project-modal-media">
+                        <img class="project-modal-photo" src="../assets/images/projetos/kit-acuti-3.png"
+                            alt="Outro registro do projeto Kit Açutí" loading="lazy">
+                    </figure>
+                </div>
+
+                <div class="project-modal-content">
+                    <span class="project-modal-category">TBR 2026 • High-tech</span>
+                    <h2 id="acuti-titulo">Kit Açutí</h2>
+
+                    <p class="project-modal-intro">
+                        A equipe Laranjitos, da Escola Firjan SESI Laranjeiras,
+                        desenvolveu o Kit Açutí para tornar as avaliações
+                        escolares mais acessíveis a estudantes com deficiência visual.
+                    </p>
+
+                    <section class="project-modal-section">
+                        <h3>O que vem no kit</h3>
+                        <p>
+                            O kit reúne um teclado seletor de respostas com
+                            teclas em braille, um fone intra-auricular, um ábaco
+                            Soroban e um teclado adaptado para escrita.
+                        </p>
+                    </section>
+
+                    <section class="project-modal-section">
+                        <h3>Como funciona a plataforma Arandu</h3>
+                        <p>
+                            A plataforma tem uma área para o professor
+                            digitalizar as provas e outra para o estudante
+                            fazer a avaliação. Nas questões objetivas, o
+                            estudante usa o teclado seletor integrado à
+                            plataforma para marcar as respostas.
+                        </p>
+                    </section>
+
+                    <section class="project-modal-section project-modal-impact">
+                        <h3>Da regional à Nacional</h3>
+                        <p>
+                            Na regional do Rio de Janeiro, a equipe conquistou
+                            o 2º lugar geral na categoria High-tech e se
+                            classificou para a etapa nacional da TBR.
+                        </p>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </dialog>
+    <dialog id="domi-modal" class="project-modal" aria-labelledby="domi-titulo">
+        <div class="project-modal-panel">
+            <header class="project-modal-header">
+                <span class="project-modal-tag">Laranjitos • Nossos projetos</span>
+                <button type="button" class="project-modal-close" data-project-close autofocus>
+                    Fechar projeto ×
+                </button>
+            </header>
+
+            <div class="project-modal-layout">
+                <div style="display: grid; gap: 28px; align-content: start; min-width: 0;">
+                    <figure class="project-modal-media">
+                        <img class="project-modal-photo" src="../assets/images/projetos/domi-equipe.jpeg"
+                            alt="Laranjitos e RexTech com as bandeiras das equipes">
+                        <figcaption>
+                            Encontro com a RexTech em 7 de novembro de 2024.
+                            As equipes conversaram sobre seus projetos para a FLL.
+                        </figcaption>
+                    </figure>
+
+                    <figure class="project-modal-media">
+                        <img class="project-modal-photo" src="../assets/images/projetos/domi-2.jpeg"
+                            alt="Mecanismo de LEGO usado no teste do filtro">
+                        <figcaption>
+                            O mecanismo de LEGO SPIKE agitava a mistura para
+                            simular o movimento do mar.
+                        </figcaption>
+                    </figure>
+
+                    <figure class="project-modal-media">
+                        <img class="project-modal-photo" src="../assets/images/projetos/domi-3.jpeg"
+                            alt="Fibras da inflorescência da taboa vistas ao microscópio">
+                        <figcaption>
+                            A observação ao microscópio ajudou a equipe a entender
+                            como o óleo ficava retido nas fibras da taboa.
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <div class="project-modal-content">
+                    <span class="project-modal-category">FLL 2024 • Projeto de inovação</span>
+                    <h2 id="domi-titulo">DOMI — Filtro de taboa</h2>
+                    <p class="project-modal-intro">
+                        Como retirar óleo da água usando uma planta? Em 2024,
+                        a Laranjitos investigou essa pergunta ao desenvolver
+                        o DOMI para a FIRST LEGO League.
+                    </p>
+
+                    <section class="project-modal-section">
+                        <h3>Da planta ao filtro</h3>
+                        <p>
+                            Os estudantes observaram ao microscópio que o óleo
+                            ficava retido entre as fibras da inflorescência da taboa.
+                            Nos primeiros testes, perceberam que agitar a água
+                            favorecia essa retenção. Para reproduzir o movimento
+                            do mar no laboratório, construíram um mecanismo com
+                            peças de LEGO SPIKE.
+                        </p>
+                    </section>
+
+                    <section class="project-modal-section project-modal-impact">
+                        <h3>O teste com água da Praia do Flamengo</h3>
+                        <p>
+                            A equipe adicionou diesel a uma amostra de água do mar
+                            coletada na Praia do Flamengo. Depois de 30 minutos de
+                            agitação, retirou a taboa e avaliou quanto óleo havia
+                            ficado nas fibras. Nesse teste, registrou a remoção de
+                            <strong>85% do diesel da amostra</strong>.
+                        </p>
+                    </section>
+
+                    <section class="project-modal-section">
+                        <h3>Uma ideia para o alto-mar</h3>
+                        <p>
+                            Em uma visita à UFRJ, os estudantes apresentaram o DOMI
+                            e conversaram com professores e alunos sobre a limpeza
+                            de óleo no oceano. Dessa troca surgiu a proposta de usar
+                            o filtro com embarcações em alto-mar.
+                        </p>
+                    </section>
+
+                    <section class="project-modal-section">
+                        <h3>O encontro na escola</h3>
+                        <p>
+                            Em 7 de novembro de 2024, a Laranjitos organizou uma
+                            exposição sobre pequenos organismos e sua importância
+                            para o equilíbrio ambiental. A atividade reuniu mais
+                            de 300 estudantes e contou com a colaboração de
+                            pesquisadores ligados à UFRJ e das equipes RexTech
+                            e RexTech Júnior.
+                        </p>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </dialog>
     <dialog id="taboa-modal" class="project-modal" aria-labelledby="taboa-modal-title">
 
         <div class="project-modal-panel">
