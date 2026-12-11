@@ -825,3 +825,108 @@
 .trophy-balloon .conquista-info:only-child {
     grid-column: 1 / -1;
 }
+
+@media (min-width: 641px) {
+    .trophy-balloon-surface {
+        min-height: min(420px, calc(100dvh - 32px));
+    }
+}
+
+@media (min-width: 641px) {
+    .trophy-balloon-surface {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .trophy-balloon .trophy-balloon-layout {
+        flex: 0 0 auto;
+        width: min(100%, 620px);
+        max-width: 100%;
+        box-sizing: border-box;
+        margin: auto;
+    }
+}
+
+@media (min-width: 641px) {
+    .trophy-balloon .conquista-resumo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 24px;
+        width: 100%;
+    }
+
+    .trophy-balloon .conquista-midia {
+        flex: 0 1 280px;
+        width: 280px;
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .trophy-balloon .conquista-midia>video,
+    .trophy-balloon .conquista-midia>img {
+        display: block;
+        width: 100%;
+        height: 210px;
+        object-fit: contain;
+    }
+
+    .trophy-balloon .conquista-info {
+        flex: 0 1 auto;
+        width: auto;
+        max-width: min(100%, 280px);
+        min-width: 0;
+        margin: 0;
+        text-align: left;
+        overflow-wrap: break-word;
+    }
+}
+
+@media (min-width: 641px) {
+    .trophy-balloon .trophy-balloon-layout {
+        width: 100%;
+        margin: auto;
+    }
+
+    .trophy-balloon .conquista-resumo {
+        justify-content: flex-start;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .trophy-balloon .conquista-midia {
+        flex: 0 1 360px;
+        width: 360px;
+        max-width: 100%;
+    }
+
+    .trophy-balloon .conquista-midia>video {
+        display: block;
+        width: 100%;
+        height: 240px;
+        max-height: 240px;
+        object-fit: contain;
+    }
+}
+.trophy-balloon .trophy-dialog-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+}
+
+.trophy-balloon .trophy-dialog-top > :first-child {
+    justify-self: start;
+}
+
+.trophy-balloon .trophy-modalidade {
+    justify-self: center;
+    color: #23752c;
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.trophy-balloon .trophy-dialog-top > button {
+    justify-self: end;
+}

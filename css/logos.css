@@ -1,30 +1,307 @@
 /* Identidades das competições: imagens inteiras, sem esticar nem recortar. */
-.modalities-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.modality-card, .modality-page-card { min-width: 0; }
-.modality-card { min-height: 320px; }
+.modalities-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.modality-card,
+.modality-page-card {
+    min-width: 0;
+}
+
+.modality-card {
+    min-height: 320px;
+}
+
 .modality-icon.competition-logo,
-.modality-page-icon.competition-logo { display: flex; align-items: center; justify-content: center; width: 100%; height: 112px; flex-shrink: 0; border-radius: 10px; background: #fff; }
-.competition-logo img { display: block; width: 100%; max-width: 180px; height: 104px; object-fit: contain; }
-.modality-page-top { gap: 16px; }
-.modality-page-icon.competition-logo { width: min(180px, 70%); }
-.modality-brand { display: flex; align-items: center; justify-content: center; width: min(260px, 100%); height: 140px; margin: 20px 0; padding: 10px 20px; border: 1px solid var(--borda); border-radius: 16px; background: #fff; }
-.modality-brand img { display: block; width: 100%; height: 120px; object-fit: contain; }
-.modality-brand[hidden] { display: none; }
-.calendar-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; }
-.calendar-competition-logo { display: block; flex: 0 0 auto; width: 88px; height: 56px; padding: 4px; border-radius: 7px; background: #fff; object-fit: contain; }
-.calendar-competition-logo[hidden] { display: none; }
+.modality-page-icon.competition-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 112px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.competition-logo img {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    height: 104px;
+    object-fit: contain;
+}
+
+.modality-page-top {
+    gap: 16px;
+}
+
+.modality-page-icon.competition-logo {
+    width: min(180px, 70%);
+}
+
+.modality-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(260px, 100%);
+    height: 140px;
+    margin: 20px 0;
+    padding: 10px 20px;
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    background: #fff;
+}
+
+.modality-brand img {
+    display: block;
+    width: 100%;
+    height: 120px;
+    object-fit: contain;
+}
+
+.modality-brand[hidden] {
+    display: none;
+}
+
+.calendar-brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.calendar-competition-logo {
+    display: block;
+    flex: 0 0 auto;
+    width: 88px;
+    height: 56px;
+    padding: 4px;
+    border-radius: 7px;
+    background: #fff;
+    object-fit: contain;
+}
+
+.calendar-competition-logo[hidden] {
+    display: none;
+}
+
 /* Responsividade das logos e dos cinco cards. */
 @media (max-width: 1100px) {
-    .modalities-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .modalities-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
+
 @media (max-width: 800px) {
-    .modalities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .modalities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
+
 @media (max-width: 480px) {
-    .modalities-grid { grid-template-columns: 1fr; }
-    .modality-card { min-height: 290px; }
-    .calendar-dialog-top { align-items: flex-start; }
-    .calendar-dialog-top > .calendar-action { flex-shrink: 0; }
-    .calendar-dialog-top .calendar-brand { gap: 6px; }
-    .calendar-dialog-top .calendar-competition-logo { width: 64px; height: 44px; }
+    .modalities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modality-card {
+        min-height: 290px;
+    }
+
+    .calendar-dialog-top {
+        align-items: flex-start;
+    }
+
+    .calendar-dialog-top>.calendar-action {
+        flex-shrink: 0;
+    }
+
+    .calendar-dialog-top .calendar-brand {
+        gap: 6px;
+    }
+
+    .calendar-dialog-top .calendar-competition-logo {
+        width: 64px;
+        height: 44px;
+    }
+}
+
+body:has(.temporada-tbr) #modality-brand {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+body:has(.temporada-tbr) #modality-brand-image {
+    background: transparent;
+}
+
+body:has(.temporada-tbr) #modality-brand {
+    width: min(320px, 100%);
+    height: auto;
+    padding: 0;
+}
+
+body:has(.temporada-tbr) #modality-brand-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+}
+
+.pagina-obr #modality-brand {
+    width: min(320px, 100%);
+    height: auto;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.pagina-obr #modality-brand-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    background: transparent;
+}
+
+.pagina-fira #modality-brand {
+    width: min(320px, 100%);
+    height: auto;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.pagina-fira #modality-brand-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    background: transparent;
+}
+
+/* Logo da CoderZ sobre o fundo laranja */
+.modality-brand:has(img[src$="coderz.png"]) {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+#modality-team-members+img[src$="coderz-equipe-2023.png"],
+#modality-stage-description+.foto-trofeu-coderz {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: 165px;
+    object-fit: contain;
+    margin: 12px auto 0;
+    border-radius: 10px;
+}
+
+/* CoderZ — card da equipe */
+body:has(img[src$="coderz-equipe-2023.png"]) :has(> #modality-team-members) {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    min-height: 220px;
+}
+
+/* A foto ocupa o card inteiro, mantendo a proporção original. */
+#modality-team-members~img[src$="coderz-equipe-2023.png"] {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+/* Esconde o conteúdo antigo e coloca a identificação sobre a foto. */
+body:has(img[src$="coderz-equipe-2023.png"]) :has(> #modality-team-members)> :not(img) {
+    display: none;
+}
+
+body:has(img[src$="coderz-equipe-2023.png"]) :has(> #modality-team-members)::before {
+    content: "Equipe";
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1;
+    padding: 5px 12px;
+    border-radius: 8px;
+    background: #206f2b;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+/* Esconde o conteúdo antigo e coloca a identificação sobre a foto. */
+body:has(img[src$="coderz-equipe-2023.png"])
+    :has(> #modality-team-members) > :not(img) {
+    display: none;
+}
+
+body:has(img[src$="coderz-equipe-2023.png"])
+    :has(> #modality-team-members)::before {
+    content: "Equipe";
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1;
+    padding: 5px 12px;
+    border-radius: 8px;
+    background: #206f2b;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* CoderZ — texto do card Situação atual */
+body:has(img[src$="coderz-equipe-2023.png"])
+    :has(> #modality-stage) > span {
+    font-size: 14px;
+}
+
+body:has(img[src$="coderz-equipe-2023.png"]) #modality-stage {
+    font-size: 22px;
+    line-height: 1.2;
+}
+#modality-team-members + img[src$="coderz-equipe-2023.png"] {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+}
+/* Logo da FEBIC no cabeçalho laranja */
+.modality-brand:has(img[src$="febic.png"]) {
+    width: min(300px, 300%);
+    height: auto;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.modality-brand img[src$="febic.png"] {
+    display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
 }
