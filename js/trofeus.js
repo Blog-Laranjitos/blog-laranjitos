@@ -103,7 +103,7 @@
         const gap = 14;
 
         const espacoDireita = viewportWidth - margin - photoRect.right - gap;
-        const larguraMaxima = Math.min(800, viewportWidth - margin * 2);
+        const larguraMaxima = Math.min(860, viewportWidth - margin * 2);
 
         const width = viewportWidth > 640 && espacoDireita >= 360
             ? Math.min(larguraMaxima, espacoDireita)
@@ -178,7 +178,8 @@
         balloon.style.top = `${topPosition + window.scrollY}px`;
     }
 
-    function open(record, button) {
+    const siglaModalidade = make('span', 'trophy-modalidade');
+    close.before(siglaModalidade); function open(record, button) {
         if (!balloon.hidden && opener === button) {
             closeBalloon();
             return;
@@ -186,6 +187,7 @@
 
         closeBalloon(false);
         opener = button;
+        siglaModalidade.textContent = record.modalidade || '';
         opener.setAttribute('aria-expanded', 'true');
         opener.classList.add('is-selected');
 
@@ -221,7 +223,7 @@
             midia.append(foto);
         }
 
-        
+
 
         const modalidadeAno = [record.modalidade, record.ano]
             .filter(Boolean)
